@@ -6,8 +6,8 @@
 using namespace std;
 
 
-string Encrypt(string input, vector<bool> condition);
-string Decrypt(string input, vector<bool> condition);
+string Encrypt(string input);
+string Decrypt(string input);
 
 
 
@@ -15,17 +15,32 @@ string Decrypt(string input, vector<bool> condition);
 int main()
 {
     string userInput;
-    getline(cin, userInput);
-    vector<bool> isUpperCase(userInput.size());
+    int operation = 0;
 
-    cout << Encrypt(userInput, isUpperCase) << endl;
-    cout << Decrypt(userInput, isUpperCase);
+    cout << "Escolha a operacao:\n0: Encrypt\n1: Decrypt\n";
+    //cin >> operation;
+    getline(cin, userInput); // Por algum motivo só funciona se o getline estiver dentro e fora do if
+    cout << Encrypt(userInput) << endl;
+    cout << Decrypt(userInput);
+    
+
+/*
+    if (operation == 1)
+    {
+        getline(cin, userInput);
+        cout << Decrypt(userInput);
+    } else
+    {
+        getline(cin, userInput);
+        cout << Encrypt(userInput) << endl;
+    }*/
+
     
     return 0;
 }
 
 // Criptografar a mensagem
-string Encrypt(string input, vector<bool> condition)
+string Encrypt(string input)
 {
     string result;
     string charBank = "abcdefghijklmnopqrstuvwxyz";
@@ -54,46 +69,21 @@ string Encrypt(string input, vector<bool> condition)
     // Trocar letras por símbolos
     for(int i=0; i<input.size(); i++)
     {
-        if(input[i] == 'A')
+        if(input[i] == 'u')
         {
             input[i] = '~';
-            condition[i] = true;
-        } else if(input[i] == 'E')
-        {
-            input[i] = '^';
-            condition[i] = true;
-        } else if(input[i] == 'I')
-        {
-            input[i] = '&';
-            condition[i] = true;
-        } else if(input[i] == 'O')
-        {
-            input[i] = '*';
-            condition[i] = true;
-        } else if(input[i] == 'U')
-        {
-            input[i] = '#';
-            condition[i] = true;
-        } else if(input[i] == 'u')
-        {
-            input[i] = '~';
-            condition[i] = false;
         } else if(input[i] == 'o')
         {
             input[i] = '^';
-            condition[i] = false;
         } else if(input[i] == 'i')
         {
             input[i] = '&';
-            condition[i] = false;
         } else if(input[i] == 'e')
         {
             input[i] = '*';
-            condition[i] = false;
         } else if(input[i] == 'a')
         {
             input[i] = '#';
-            condition[i] = false;
         }
     }
     
@@ -113,13 +103,17 @@ string Encrypt(string input, vector<bool> condition)
 }
 
 // Descriptografar a mensagem
-string Decrypt(string input, vector<bool> condition)
+string Decrypt(string input)
 {
     string result;
     string charBank = "abcdefghijklmnopqrstuvwxyz";
     
     // Colocar a string na direção normal
-    for(int i=0; i < input.size(); i++){result += input[i];}
+    for(int i=0; i < input.size(); i++)
+    {
+        result += input[i];
+        //cout << result[i] << endl;
+    }
     
     // Colocar as letras em suas posições originais
     for(int i = input.size() - 1; i>=0; i--)
@@ -130,34 +124,19 @@ string Decrypt(string input, vector<bool> condition)
     // Trocar símbolos por letras
     for(int i=0; i<input.size(); i++)
     {
-        if(input[i] == '~' && condition[i])
-        {
-            input[i] = 'A';
-        } else if(input[i] == '~' && !condition[i])
+        if(input[i] == '~')
         {
             input[i] = 'u';
-        } else if(input[i] == '^' && condition[i])
-        {
-            input[i] = 'E';
-        } else if(input[i] == '^' && !condition[i])
+        } else if(input[i] == '^')
         {
             input[i] = 'o';
-        } else if(input[i] == '&' && condition[i])
-        {
-            input[i] = 'I';
-        } else if(input[i] == '&' && !condition[i])
+        } else if(input[i] == '&')
         {
             input[i] = 'i';
-        } else if(input[i] == '*' && condition[i])
-        {
-            input[i] = 'O';
-        } else if(input[i] == '*' && !condition[i])
+        } else if(input[i] == '*')
         {
             input[i] = 'e';
-        } else if(input[i] == '#' && condition[i])
-        {
-            input[i] = 'U';
-        } else if(input[i] == '#' && !condition[i])
+        } else if(input[i] == '#')
         {
             input[i] = 'a';
         }
