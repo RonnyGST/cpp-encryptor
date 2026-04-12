@@ -2,6 +2,7 @@
 #include <string>
 #include <cctype> // Biblioteca para tornar caracteres em maiúsculo ou minúsculo
 #include <vector>
+#include <stdlib.h>
 
 using namespace std;
 
@@ -17,23 +18,27 @@ int main()
     string userInput;
     int operation = 0;
 
-    cout << "Escolha a operacao:\n0: Encrypt\n1: Decrypt\n";
-    //cin >> operation;
+    cout << "Choose the operation:\n0: Encrypt\n1: Decrypt\n2: Exit\n\n";
+    cin >> operation;
     getline(cin, userInput); // Por algum motivo só funciona se o getline estiver dentro e fora do if
-    cout << Encrypt(userInput) << endl;
-    cout << Decrypt(userInput);
-    
+    cout << endl;
+    system("cls");
 
-/*
     if (operation == 1)
     {
+        cout << "Decrypt: \n";
         getline(cin, userInput);
-        cout << Decrypt(userInput);
-    } else
+        //system("cls");
+        cout << Decrypt(userInput) << "\n\n";
+        main();
+    } else if(operation == 0)
     {
+        cout << "Encrypt: \n";
         getline(cin, userInput);
-        cout << Encrypt(userInput) << endl;
-    }*/
+        //system("cls");
+        cout << Encrypt(userInput) << "\n\n";
+        main();
+    }
 
     
     return 0;
@@ -42,14 +47,17 @@ int main()
 // Criptografar a mensagem
 string Encrypt(string input)
 {
+    cout << "\nEncrypt result: \n";
     string result;
     string charBank = "abcdefghijklmnopqrstuvwxyz";
+    int inputSize = input.size();
+    int charBankSize = charBank.size();
     
     // Cifra de César
-    for(int i=0; i<input.size(); i++) 
+    for(int i=0; i<inputSize; i++) 
     {
         string tempCharBank = charBank;
-        for(int j=0; j<charBank.size(); j++)
+        for(int j=0; j<charBankSize; j++)
         {
             if (input[i] == charBank[j]) 
             {
@@ -67,7 +75,7 @@ string Encrypt(string input)
     }
     
     // Trocar letras por símbolos
-    for(int i=0; i<input.size(); i++)
+    for(int i=0; i<inputSize; i++)
     {
         if(input[i] == 'u')
         {
@@ -88,7 +96,7 @@ string Encrypt(string input)
     }
     
     // Trocar posição das letras
-    for(int i=0; i<input.size(); i++)
+    for(int i=0; i<inputSize - 1; i++)
     {
         if(i%2==0)
         {
@@ -98,73 +106,69 @@ string Encrypt(string input)
     
     // Inverter a string
     for(int i = input.size() - 1; i>=0; i--) {result += input[i];}
-    
+
     return result;
 }
 
 // Descriptografar a mensagem
 string Decrypt(string input)
 {
+    cout << "\nDecrypt result: \n";
     string result;
     string charBank = "abcdefghijklmnopqrstuvwxyz";
+    int inputSize = input.size();
+    int charBankSize = charBank.size();
     
     // Colocar a string na direção normal
-    for(int i=0; i < input.size(); i++)
+    for(int i = input.size() - 1; i>=0; i--)
     {
         result += input[i];
-        //cout << result[i] << endl;
     }
     
     // Colocar as letras em suas posições originais
-    for(int i = input.size() - 1; i>=0; i--)
+    for(int i=0; i<inputSize - 1; i++)
     {
-        swap(input[i], input[i+1]);
+        if(i%2==0)
+        {
+            swap(result[i], result[i+1]);
+        }
     }
     
     // Trocar símbolos por letras
-    for(int i=0; i<input.size(); i++)
+    for(int i=0; i<inputSize; i++)
     {
-        if(input[i] == '~')
+        if(result[i] == '~')
         {
-            input[i] = 'u';
-        } else if(input[i] == '^')
+            result[i] = 'u';
+        } else if(result[i] == '^')
         {
-            input[i] = 'o';
-        } else if(input[i] == '&')
+            result[i] = 'o';
+        } else if(result[i] == '&')
         {
-            input[i] = 'i';
-        } else if(input[i] == '*')
+            result[i] = 'i';
+        } else if(result[i] == '*')
         {
-            input[i] = 'e';
-        } else if(input[i] == '#')
+            result[i] = 'e';
+        } else if(result[i] == '#')
         {
-            input[i] = 'a';
+            result[i] = 'a';
         }
     }
     
-    /*
-    // Aqui era para reverter a Cifra de César, porém causava bug e está funcionando sem reverter... Estranho!
-    for(int i=0; i<input.size(); i++) 
+    
+    // Reverter a Cifra de César
+    for(int i=0; i<inputSize; i++) 
     {
         string tempCharBank = charBank;
-        for(int j=0; j<charBank.size(); j++)
+        for(int j=0; j<charBankSize; j++)
         {
-            if (input[i] == charBank[j]) 
+            if (result[i] == charBank[j]) 
             {
-                if(j>22)
-                {
-                    swap(input[i], tempCharBank[j-23]);
-                    break;
-                } else
-                {
-                    swap(input[i], tempCharBank[j-3]);
-                    break;
-                }
+                swap(result[i], tempCharBank[j-3]);
+                break;
             }
         }
     }
-    */
     
     return result;
 }
-
